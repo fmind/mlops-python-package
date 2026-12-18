@@ -1,9 +1,23 @@
+# yaml-language-server: $schema=https://json.schemastore.org/dependabot-2.0.json
 # Docs: https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference
-# Security updates only: `open-pull-requests-limit: 0` disables version updates, while
-# Dependabot still opens one grouped fix PR per ecosystem when an alert has a patched
-# release. `schedule` is required by the schema; it only paces the disabled version updates.
+# Hybrid policy: grouped monthly version updates with a 7-day cooldown for SHA-pinned
+# GitHub Actions (Dependabot security alerts ignore commit SHAs), and security-only
+# grouped PRs (`open-pull-requests-limit: 0`) for advisory-backed lockfiles.
 version: 2
 updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 1
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: "chore(deps)"
+    groups:
+      actions:
+        patterns:
+          - "*"
   - package-ecosystem: uv
     directory: /
     schedule:
@@ -14,15 +28,5 @@ updates:
     groups:
       python-security:
         applies-to: security-updates
-        patterns: ["*"]
-  - package-ecosystem: github-actions
-    directory: /
-    schedule:
-      interval: weekly
-    open-pull-requests-limit: 0
-    commit-message:
-      prefix: "fix(deps)"
-    groups:
-      actions-security:
-        applies-to: security-updates
-        patterns: ["*"]
+        patterns:
+          - "*"
