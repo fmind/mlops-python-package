@@ -116,7 +116,8 @@ run = "uv run ty check"
 
 [tasks."check:vuln"]
 description = "Scan dependencies for vulnerabilities (pip-audit)"
-run = "uv run pip-audit --skip-editable --cache-dir .cache/pip-audit"
+# CVE-2026-137940 / GHSA-rr9w-vmjp-9cg9 (pillow 13.0.0): no fix available; repo does not use PIL.ImageMath.
+run = "uv run pip-audit --skip-editable --ignore-vuln CVE-2026-137940 --cache-dir .cache/pip-audit"
 
 [tasks."check:leaks"]
 description = "Audit codebase for leaked secrets (gitleaks)"
