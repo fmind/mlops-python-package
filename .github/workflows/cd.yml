@@ -15,7 +15,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Install mise toolchain
-        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
         with:
           cache: false
       - name: Run release gate
@@ -39,7 +39,7 @@ jobs:
         with:
           persist-credentials: false # no step pushes back to the repository
       - name: Install mise toolchain
-        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
         with:
           cache: false # a poisoned tool cache must never reach published artifacts
       - name: Build API documentation
@@ -47,7 +47,7 @@ jobs:
       - name: Configure Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: docs/
       - name: Deploy to GitHub Pages
@@ -66,7 +66,7 @@ jobs:
         with:
           persist-credentials: false # the registry login below carries its own token
       - name: Install mise toolchain
-        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
         with:
           cache: false
       - name: Set lower-case image path
